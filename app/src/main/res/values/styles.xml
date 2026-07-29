@@ -1,7 +1,12 @@
 <resources>
-    <style name="Theme.AppLockGuard" parent="Theme.AppCompat.DayNight.NoActionBar" />
+    <style name="Theme.AppLockGuard" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/colorBlueAccent</item>
+        <item name="colorPrimaryDark">@color/colorBlack</item>
+        <item name="colorSecondary">@color/colorBlueGlow</item>
+        <item name="android:windowBackground">@color/colorBlack</item>
+    </style>
 
-    <style name="Theme.AppLockGuard.FullScreen" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.AppLockGuard.FullScreen" parent="Theme.AppLockGuard">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowNoTitle">true</item>
     </style>

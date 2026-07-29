@@ -3,65 +3,119 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/colorBlack"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="AppLockGuard"
+        android:textColor="@color/colorTextPrimary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Il tuo alleato per la disciplina digitale"
+        android:textColor="@color/colorTextSecondary"
+        android:textSize="12sp"
+        android:paddingTop="2dp"
+        android:paddingBottom="16dp" />
 
     <TextView
         android:id="@+id/text_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_rounded_card"
+        android:padding="16dp"
+        android:textColor="@color/colorTextSecondary"
+        android:textSize="14sp"
         android:textStyle="bold"
-        android:textSize="16sp"
-        android:paddingBottom="8dp" />
+        android:layout_marginBottom="16dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingBottom="8dp">
+        android:layout_marginBottom="16dp">
 
         <Button
             android:id="@+id/button_grant_accessibility"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="1) Attiva Accessibilità" />
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_outline_button"
+            android:text="ACCESSIBILITÀ"
+            android:textSize="11sp"
+            android:textColor="@color/colorBlueGlow" />
 
         <Button
             android:id="@+id/button_grant_admin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="2) Attiva Admin" />
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_outline_button"
+            android:text="ADMIN"
+            android:textSize="11sp"
+            android:textColor="@color/colorBlueGlow" />
     </LinearLayout>
 
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Seleziona le app da bloccare:" />
+        android:text="Seleziona le app da bloccare"
+        android:textColor="@color/colorTextPrimary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:paddingBottom="8dp" />
 
-    <ListView
-        android:id="@+id/list_apps"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="@drawable/bg_rounded_list"
+        android:layout_marginBottom="16dp">
+
+        <ListView
+            android:id="@+id/list_apps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/colorBorder"
+            android:dividerHeight="1dp"
+            android:padding="4dp" />
+    </FrameLayout>
 
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Durata blocco (in ore):" />
+        android:text="Durata blocco (ore)"
+        android:textColor="@color/colorTextPrimary"
+        android:textSize="13sp"
+        android:paddingBottom="6dp" />
 
     <EditText
         android:id="@+id/input_hours"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:inputType="numberDecimal"
-        android:hint="es. 2.5" />
+        android:hint="es. 2.5"
+        android:textColorHint="@color/colorTextSecondary"
+        android:textColor="@color/colorTextPrimary"
+        android:background="@drawable/bg_rounded_input"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/button_start_lock"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Avvia blocco (irreversibile)" />
+        android:layout_height="54dp"
+        android:background="@drawable/bg_danger_button"
+        android:text="AVVIA BLOCCO (IRREVERSIBILE)"
+        android:textColor="@color/colorTextPrimary"
+        android:textStyle="bold"
+        android:textSize="13sp" />
 
 </LinearLayout>

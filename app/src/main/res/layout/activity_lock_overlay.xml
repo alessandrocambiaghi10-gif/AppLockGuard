@@ -4,23 +4,49 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="#1A1A1A"
-    android:padding="24dp">
+    android:background="@color/colorBlack"
+    android:padding="32dp">
+
+    <FrameLayout
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="@drawable/bg_circle_icon"
+        android:layout_marginBottom="28dp">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_lock" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="App bloccata"
+        android:textColor="@color/colorTextPrimary"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
 
     <TextView
         android:id="@+id/text_lock_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
-        android:textSize="22sp"
+        android:textColor="@color/colorBlueGlow"
+        android:textSize="26sp"
+        android:textStyle="bold"
         android:gravity="center"
-        android:textStyle="bold" />
+        android:layout_marginTop="12dp" />
 
     <Button
         android:id="@+id/button_go_home"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Torna alla Home" />
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_outline_button"
+        android:text="Torna alla Home"
+        android:textColor="@color/colorTextSecondary"
+        android:textSize="13sp" />
 
 </LinearLayout>
