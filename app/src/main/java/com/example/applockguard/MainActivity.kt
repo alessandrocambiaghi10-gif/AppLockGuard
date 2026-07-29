@@ -1,6 +1,8 @@
 package com.example.applockguard
 
 import android.app.admin.DevicePolicyManager
+import android.content.DialogInterface
+import androidx.appcompat.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -113,13 +115,13 @@ class MainActivity : AppCompatActivity() {
                 "${hours} ore. Il blocco NON potrà essere annullato prima " +
                 "della scadenza. Continuare?"
             )
-            .setPositiveButton("Avvia blocco") { _, _ ->
+            .setPositiveButton("Avvia blocco") { _: DialogInterface, _: Int ->
                 val endTime = System.currentTimeMillis() + (hours * 3600_000).toLong()
                 LockManager.startLock(this, selectedPackages.toSet(), endTime)
                 updateStatus()
                 Toast.makeText(this, "Blocco avviato.", Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton("Annulla", null)
+            .setNegativeButton("Annulla", null as DialogInterface.OnClickListener?)
             .show()
     }
 
