@@ -113,6 +113,7 @@
         android:layout_width="match_parent"
         android:layout_height="54dp"
         android:background="@drawable/bg_danger_button"
+        android:backgroundTint="@null"
         android:text="AVVIA BLOCCO (IRREVERSIBILE)"
         android:textColor="@color/colorTextPrimary"
         android:textStyle="bold"
