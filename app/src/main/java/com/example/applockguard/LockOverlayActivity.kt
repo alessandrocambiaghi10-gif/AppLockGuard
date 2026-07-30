@@ -2,48 +2,61 @@ package com.example.applockguard
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.format.DateUtils
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/**
- * Schermata "muro": non contiene ALCUN pulsante per sbloccare in anticipo.
- * L'unica azione possibile è tornare alla home.
- */
 class LockOverlayActivity : AppCompatActivity() {
+
+    private val handler = Handler(Looper.getMainLooper())
+    private lateinit var updater: Runnable
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lock_overlay)
 
-        val endTime = LockManager.getLockEndTime(this)
-        val remaining = endTime - System.currentTimeMillis()
+        val messageView = findViewById<TextView>(R.id.text_lock_message)
 
-        findViewById<TextView>(R.id.text_lock_message).text =
-            if (remaining > 0)
-                "App bloccata.\nTempo rimanente: " +
-                DateUtils.formatElapsedTime(remaining / 1000)
-            else
-                "App bloccata."
+        updater = object : Runnable {
+            override fun run() {
+                val remaining = LockManager.getLockEndTime(this@LockOverlayActivity) - System.currentTimeMillis()
+                if (remaining > 0) {
+                    messageView.text = "Tempo rimanente: " + DateUtils.formatElapsedTime(remaining / 1000)
+                    handler.postDelayed(this, 1000)
+                } else {
+                    messageView.text = "Blocco terminato"
+                }
+            }
+        }
 
         findViewById<Button>(R.id.button_go_home).setOnClickListener {
-            val homeIntent = Intent(Intent.ACTION_MAIN).apply {
-                addCategory(Intent.CATEGORY_HOME)
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            startActivity(homeIntent)
-            finish()
+            goHome()
         }
     }
 
-    // Impedisce di tornare indietro con il tasto "back" nell'app bloccata
-    override fun onBackPressed() {
+    override fun onResume() {
+        super.onResume()
+        handler.post(updater)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(updater)
+    }
+
+    private fun goHome() {
         val homeIntent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_HOME)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
         startActivity(homeIntent)
         finish()
+    }
+
+    override fun onBackPressed() {
+        goHome()
     }
 }

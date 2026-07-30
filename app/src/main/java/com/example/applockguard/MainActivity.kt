@@ -1,15 +1,17 @@
 package com.example.applockguard
 
 import android.app.admin.DevicePolicyManager
-import android.content.DialogInterface
-import androidx.appcompat.app.AlertDialog
 import android.content.ComponentName
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.text.format.DateUtils
 import android.widget.*
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -23,6 +25,14 @@ class MainActivity : AppCompatActivity() {
 
     private val installedApps = mutableListOf<ApplicationInfo>()
     private val selectedPackages = mutableSetOf<String>()
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val statusUpdater = object : Runnable {
+        override fun run() {
+            updateStatus()
+            handler.postDelayed(this, 1000)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,7 +62,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        updateStatus()
+        handler.post(statusUpdater)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(statusUpdater)
     }
 
     private fun requestDeviceAdmin() {
@@ -70,7 +85,7 @@ class MainActivity : AppCompatActivity() {
         val pm = packageManager
         val apps = pm.getInstalledApplications(0)
             .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
-            .filter { it.packageName != packageName } // escludi noi stessi
+            .filter { it.packageName != packageName }
             .sortedBy { pm.getApplicationLabel(it).toString().lowercase() }
 
         installedApps.clear()
@@ -107,7 +122,6 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Conferma esplicita: una volta premuto, non c'è indietro nel codice.
         AlertDialog.Builder(this)
             .setTitle("Conferma blocco")
             .setMessage(
