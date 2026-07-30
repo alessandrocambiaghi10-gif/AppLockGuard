@@ -13,6 +13,7 @@ import android.text.format.DateUtils
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,8 +22,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var listView: ListView
     private lateinit var hoursInput: EditText
     private lateinit var statusText: TextView
-    private lateinit var startButton: Button
-
+    private lateinit var startButton: Button 
     private val installedApps = mutableListOf<ApplicationInfo>()
     private val selectedPackages = mutableSetOf<String>()
 
@@ -122,7 +122,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Conferma blocco")
             .setMessage(
                 "Stai per bloccare ${selectedPackages.size} app per " +
@@ -137,6 +137,9 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton("Annulla", null as DialogInterface.OnClickListener?)
             .show()
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(
+                            ContextCompat.getColor(this, R.color.colorDangerDark)
+            )
     }
 
     private fun updateStatus() {
