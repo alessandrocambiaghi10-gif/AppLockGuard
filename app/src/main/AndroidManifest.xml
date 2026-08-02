@@ -12,7 +12,7 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher_placeholder"
+        android:icon="@mipmap/ic_launcher"
         android:label="AppLockGuard"
         android:theme="@style/Theme.AppLockGuard">
 
