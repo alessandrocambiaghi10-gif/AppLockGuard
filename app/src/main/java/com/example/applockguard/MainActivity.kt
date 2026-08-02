@@ -58,6 +58,15 @@ class MainActivity : AppCompatActivity() {
 
         loadInstalledApps()
         updateStatus()
+        findViewById<TextView>(R.id.nav_reversible).setOnClickListener {
+                        Toast.makeText(this, "Schermata in costruzione", Toast.LENGTH_SHORT).show()
+        }
+                findViewById<TextView>(R.id.nav_schedule).setOnClickListener {
+                                Toast.makeText(this, "Schermata in costruzione", Toast.LENGTH_SHORT).show()
+                }
+                        findViewById<TextView>(R.id.nav_settings).setOnClickListener {
+                                        Toast.makeText(this, "Schermata in costruzione", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onResume() {

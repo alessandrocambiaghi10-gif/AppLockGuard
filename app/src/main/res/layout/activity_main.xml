@@ -119,4 +119,6 @@
         android:textStyle="bold"
         android:textSize="13sp" />
 
+<include layout="@layout/nav_bottom" />
+
 </LinearLayout>
